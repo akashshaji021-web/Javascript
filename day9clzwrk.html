@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Filter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        pre {
+            background: #f2f2f2;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Number Detection Result</h2>
+    <pre id="output"></pre>
+
+    <script>
+        function filterNumbers(comment) {
+            // Regex to find digits (one or more)
+            const numberRegex = /\d+/g;
+
+            // Check if any digits exist
+            const hasNumber = numberRegex.test(comment);
+
+            // Replace all digits with the word NUMBER
+            const updatedComment = comment.replace(numberRegex, "NUMBER");
+
+            return {
+                hasNumber,
+                updatedComment
+            };
+        }
+
+        // Test comment
+        const input = "My son is 12 years old. Our flat number is 45 and contact is 9876543210.";
+
+        const result = filterNumbers(input);
+
+        document.getElementById("output").textContent =
+            "Has Number: " + result.hasNumber +
+            "\n\nUpdated Comment:\n" + result.updatedComment;
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Class Example</title>
+</head>
+<body>
+
+<h2>User Details Output:</h2>
+<pre id="output"></pre>
+
+<script>
+    class User {
+        constructor(name, age, email) {
+            this.name = name;
+            this.age = age;
+            this.email = email;
+        }
+
+        // Getter for name
+        getName() {
+            return this.name;
+        }
+
+        // Getter for age
+        getAge() {
+            return this.age;
+        }
+
+        // Setter for email (must contain '@')
+        setEmail(newEmail) {
+            if (typeof newEmail === "string" && newEmail.includes("@")) {
+                this.email = newEmail;
+            } else {
+                console.log("Invalid email:", newEmail);
+            }
+        }
+
+        // Method to return all details
+        getDetails() {
+            return `Name: ${this.name}
+Age: ${this.age}
+Email: ${this.email}`;
+        }
+    }
+
+    // Create object
+    const user1 = new User("Akash", 21, "akash@example.com");
+
+    // Try incorrect email
+    user1.setEmail("wrongemail.com");   // invalid
+
+    // Try correct email
+    user1.setEmail("newmail@gmail.com");  // valid
+
+    // Output final details
+    document.getElementById("output").textContent = user1.getDetails();
+</script>
+
+</body>
+</html>

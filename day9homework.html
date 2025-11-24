@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment Filter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        pre {
+            background: #f3f3f3;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Comment Filter Result</h2>
+    <pre id="output"></pre>
+
+    <script>
+        function filterComment(comment) {
+            // 1. Replace banned words (case-insensitive)
+            const bannedWords = /bad|ugly|stupid/gi;
+            const cleanedComment = comment.replace(bannedWords, "***");
+
+            // 2. Count how many numbers appear
+            const numberMatches = comment.match(/\d+/g);
+            const numberCount = numberMatches ? numberMatches.length : 0;
+
+            // 3. Count how many words start with a capital letter
+            const capitalMatches = comment.match(/\b[A-Z][a-zA-Z]*/g);
+            const capitalCount = capitalMatches ? capitalMatches.length : 0;
+
+            return {
+                cleanedComment,
+                numberCount,
+                capitalCount
+            };
+        }
+
+        // Test comment
+        const input = "I think this movie was BAD and 100% Stupid! But the Acting was Amazing and 3 actors were great.";
+
+        const result = filterComment(input);
+
+        document.getElementById("output").textContent =
+            "Cleaned Comment:\n" + result.cleanedComment +
+            "\n\nNumber Count: " + result.numberCount +
+            "\nCapitalized Word Count: " + result.capitalCount;
+    </script>
+
+</body>
+</html>

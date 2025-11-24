@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Class Example</title>
+</head>
+<body>
+
+<h2>Book Details Output:</h2>
+<pre id="output"></pre>
+
+<script>
+    // Book class
+    class Book {
+        constructor(title, author, price) {
+            this.title = title;
+            this.author = author;
+            this.price = price;
+        }
+
+        // Getter for title
+        getTitle() {
+            return this.title;
+        }
+
+        // Getter for author
+        getAuthor() {
+            return this.author;
+        }
+
+        // Setter for price (only if > 0 and a valid number)
+        setPrice(newPrice) {
+            if (typeof newPrice === "number" && newPrice > 0) {
+                this.price = newPrice;
+            } else {
+                console.log("Invalid price:", newPrice);
+            }
+        }
+
+        // Method to get all details
+        getDetails() {
+            return `Title: ${this.title}\nAuthor: ${this.author}\nPrice: ${this.price}`;
+        }
+    }
+
+    // Create object
+    const myBook = new Book("The Alchemist", "Paulo Coelho", 400);
+
+    // Try invalid price update
+    myBook.setPrice(-50);       // Should fail
+    myBook.setPrice("abc");     // Should fail
+
+    // Valid price update
+    myBook.setPrice(550);       // Should work
+
+    // Output final details
+    document.getElementById("output").textContent = myBook.getDetails();
+</script>
+
+</body>
+</html>
